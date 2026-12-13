@@ -115,6 +115,12 @@ youtube-trending-pipeline/
 - **End-to-end pipeline experience**: This was my first time building a complete data engineering pipeline from infrastructure to dashboard. Each tool taught me something different — Terraform for declarative infrastructure, Kestra for orchestration thinking, dbt for SQL discipline, and the importance of every layer working together
 - **Data quality first**: CSV parsing ambiguity cost me hours of debugging — preprocessing messy CSVs to clean JSON via pandas was the right call. Production pipelines need defensive data handling
 
+##  🧭 How I Built It
+Context: my capstone for the DataTalksClub Data Engineering Zoomcamp. I built it end to end on Windows, with WSL and Docker.
+The bug that took longest: BigQuery kept failing on the raw CSVs, because titles, tags and descriptions contain commas, quotes and line breaks. Instead of tuning loader options, I wrote scripts/csv_to_json.py to convert each file to newline-delimited JSON with pandas, and defined the BigQuery schema explicitly.
+What I deliberately kept simple: Kestra handles ingestion only, and I run dbt manually in dbt Cloud. There is no schedule, no dbt tests, no incremental models and no CI/CD yet. For a one-off analysis on a static Kaggle dataset, that was the right trade-off; the list below is what I would add first for a production version.
+AI tools: I used Claude as a debugging partner, mostly for environment issues (WSL, Docker, disk space).
+
 ## 📝 Future Improvements
 
 - **Full Kestra orchestration**: Currently I run dbt manually via dbt Cloud. A more production-like setup would have Kestra trigger dbt builds as part of the same flow, creating a true end-to-end orchestrated pipeline
